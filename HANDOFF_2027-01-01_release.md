@@ -24,12 +24,14 @@ attached to the release, plus a ready-made image
   fresh runner. The test now uses the current time; tag `v1.2.0` moved to
   the fix (the release was still a draft).
 
+- Workflow run by hand green, release v1.2.0 published (marked latest),
+  the run it started green too.
+- Checked without signing in: `ghcr.io/netzwerkfreunde/ucron:1.2.0` is public
+  (amd64, arm64, plus buildx attestations), `releases/latest/download/ucron.tar.gz`
+  loads and matches `ucron.tar.gz.sha256`.
+
 ## Open
-- Run the workflow by hand again, publish the draft once green (that starts
-  a second run).
-- After that: make sure the ghcr package is public (check anonymously), and
-  download the tarball without signing in and check its checksum.
-- Not tested on a real NAS yet.
+- Not tested on a real NAS yet (no approval for the NAS in this task).
 - `.upk`: UGOS Pro has developer docs (`project.yaml`, `ugcli`), but
   installing a self-made package needs developer authorization from UGREEN
   support. Not started.
