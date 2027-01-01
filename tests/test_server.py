@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.parse
 
@@ -262,8 +263,12 @@ class Api(unittest.TestCase):
             f.write("1798700000 1798700007 3\n")
         with open(os.path.join(state, key + ".1798700000.42.out"), "w") as f:
             f.write("kaputt\n")
-        with open(os.path.join(state, key + ".1798790000.43.running"), "w") as f:
-            f.write("1798790000\n")
+        # A run still going: it must have started after the machine booted,
+        # otherwise it counts as interrupted (see runner.results), so take
+        # the current time and not a fixed one
+        now = int(time.time())
+        with open(os.path.join(state, key + ".%d.43.running" % now), "w") as f:
+            f.write("%d\n" % now)
         view = self.call("GET", "/api/crontab?user=nas", cookie=cookie)[1]
         mine = [j for j in view["jobs"] if j["index"] == mine["index"]][0]
         self.assertTrue(mine["result"]["running"])
