@@ -157,17 +157,22 @@ even runs tasks for users that may not sign in via SSH. Therefore:
 ## Installation (Docker on the NAS)
 
 Requirements: UGREEN NAS with UGOS and Docker, SSH access with `sudo` for the
-installation. The image builds for amd64 and arm64. UGOS has no `git`, so the
-code comes as a tarball:
+installation. There is a ready-made image for amd64 and arm64:
+`ghcr.io/netzwerkfreunde/ucron`. The installation file `ucron.tar.gz` of the
+[latest release](https://github.com/Netzwerkfreunde/Ucron/releases/latest)
+holds the compose file, `.env.example` and the source:
 
 ```sh
 sudo mkdir -p /volume1/docker/ucron && cd /volume1/docker/ucron
-curl -L https://github.com/Netzwerkfreunde/Ucron/archive/refs/heads/main.tar.gz \
+curl -L https://github.com/Netzwerkfreunde/Ucron/releases/latest/download/ucron.tar.gz \
   | sudo tar xz --strip-components=1
 sudo cp .env.example .env        # port and time zone of the NAS
-sudo docker compose up -d --build
+sudo docker compose up -d
 sudo docker logs ucron           # shows the setup code for the first start
 ```
+
+The checksum of each release is in `ucron.tar.gz.sha256` next to the file.
+There is no `.upk` for the UGOS App Center.
 
 Then open `https://<NAS>:8766`, enter the setup code and choose an app
 password. After that, NAS administrators can also sign in with their UGOS
@@ -208,12 +213,35 @@ user is created, Ucron sees the new user after `docker restart ucron`.
 
 ```sh
 cd /volume1/docker/ucron
-curl -L https://github.com/Netzwerkfreunde/Ucron/archive/refs/heads/main.tar.gz \
-  | sudo tar xz --strip-components=1
-sudo docker compose up -d --build
+sudo docker compose pull && sudo docker compose up -d
 ```
 
-`config/` and `.env` are not part of the tarball and stay as they are.
+This fetches the newest image. If a release changes `docker-compose.yml`, its
+notes say so; then fetch the installation file again as above.
+
+Installed before 1.2.0 (from `main.tar.gz`, built on the NAS)? Then your
+`docker-compose.yml` still builds the image itself, and `docker compose pull`
+does not switch to the ready-made one. Fetch `ucron.tar.gz` once as in
+"Installation" and run `sudo docker compose up -d`. This replaces your
+`docker-compose.yml`: note your own changes first (e.g. extra mounts) and add
+them again.
+`config/` and `.env` are not part of it and stay as they are.
+
+### Build it yourself
+
+`docker-compose.build.yml` builds the image from the source in the folder
+instead of using the ready-made one (for example from a branch):
+
+```sh
+cd /volume1/docker/ucron
+curl -L https://github.com/Netzwerkfreunde/Ucron/archive/refs/heads/main.tar.gz \
+  | sudo tar xz --strip-components=1
+sudo docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
+Each release tag `vX.Y.Z` is built, tested and published by
+`.github/workflows/release.yml`, which also attaches `ucron.tar.gz`. The image
+of the latest release is built again every Monday for Debian's security updates.
 
 ## Limits
 

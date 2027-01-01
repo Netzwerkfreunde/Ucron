@@ -1,0 +1,10 @@
+# Builds the Ucron image from the source in this folder instead of using the
+# ready-made one. Use it together with docker-compose.yml:
+#   sudo docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  ucron:
+    build: .
+    # Own name, so that the self-built image never gets mixed up with the
+    # ready-made one from ghcr.io, and "docker compose pull" leaves it alone
+    image: ucron
+    pull_policy: build

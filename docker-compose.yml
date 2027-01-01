@@ -1,10 +1,11 @@
-# Ucron for UGREEN NAS. Settings are in .env (copy .env.example).
+# Ucron for UGREEN NAS with the ready-made image (amd64 and arm64).
+# Settings are in .env (copy .env.example). To build the image yourself from
+# the source, add docker-compose.build.yml (see "Build it yourself" in README.md).
 name: ucron
 
 services:
   ucron:
-    build: .
-    image: ucron
+    image: ghcr.io/netzwerkfreunde/ucron:latest
     container_name: ucron
     hostname: ucron
     restart: unless-stopped
