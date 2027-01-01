@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ucron</title>
+<link rel="icon" href="/web/icon.svg">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="/web/icon.svg" alt="">
+  <span class="topbar-title">Ucron</span>
+  <span class="topbar-user" id="who"></span>
+  <a href="#" id="logout"></a>
+</header>
+<div class="layout">
+  <aside class="side">
+    <div class="side-tools">
+      <button class="btn blue" id="add" type="button">+</button>
+      <button class="btn" id="remove" type="button">−</button>
+    </div>
+    <div class="side-search"><input class="input" id="search" type="search" autocomplete="off"></div>
+    <nav class="tree" id="tree"></nav>
+    <nav class="side-nav" id="nav"></nav>
+  </aside>
+  <main class="content">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="pane" id="pane"></div>
+  </main>
+</div>
+<footer class="statusbar" id="status"></footer>
+<script src="/web/texts.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

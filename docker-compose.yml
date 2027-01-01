@@ -1,0 +1,66 @@
+# Ucron for UGREEN NAS. Settings are in .env (copy .env.example).
+name: ucron
+
+services:
+  ucron:
+    build: .
+    image: ucron
+    container_name: ucron
+    hostname: ucron
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-8766}:8080"
+    environment:
+      # The NAS's time zone: cron runs in it, next runs are computed in it
+      TZ: ${TZ:-Europe/Berlin}
+      # UGOS checks the passwords of NAS administrators; "off" for app password only
+      UCRON_UGOS_URL: ${UGOS_URL:-}
+      # Shown as the user who signed in with the app password
+      UCRON_ADMIN_USER: ${ADMIN_USER:-admin}
+      UCRON_TLS: ${TLS:-}
+      # Language of the interface: empty = the browser's, or "de" / "en"
+      UCRON_LANG: ${LANG_UI:-}
+      # Where the log files of jobs are found, "host folder=container folder;…"
+      # (only read, see the mounts below)
+      UCRON_READ_MOUNTS: "/home=/host/home;/volume1=/host/volume1;/var/log=/host/log"
+      # Result monitoring and "run now": the runner script and the users'
+      # state folders (see app/runner.py); same path as mounted below
+      UCRON_RUNNER_HOST: /var/lib/ucron
+      UCRON_RUNNER: /host/runner
+    extra_hosts:
+      # The NAS itself: UGOS checks the passwords
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Sign-in data, certificate, backups of the crontabs, audit log
+      - ./config:/config
+      # The crontabs of the NAS users: the folder, so that a crontab can be
+      # replaced atomically. create_host_path: false — never an empty stand-in
+      - type: bind
+        source: /var/spool/cron/crontabs
+        target: /host/spool
+        bind:
+          create_host_path: false
+      # Read only: user names and ids, system crontabs, cron's log
+      - /etc/passwd:/host/etc/passwd:ro
+      - /etc/crontab:/host/etc/crontab:ro
+      - /etc/cron.d:/host/etc/cron.d:ro
+      - /var/log:/host/log:ro
+      # The runner for monitored jobs. Not on /volume1: /volume1/docker is
+      # writable for everyone, and root's cron runs this script
+      - /var/lib/ucron:/host/runner
+      # Read only: the log files the jobs write (">> file" in the command or
+      # set in Ucron). Add other volumes here and in UCRON_READ_MOUNTS.
+      - /home:/host/home:ro
+      - /volume1:/host/volume1:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 256m
+    pids_limit: 64
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    # CHOWN: a crontab must belong to its user. DAC_OVERRIDE: read and
+    # replace the users' crontabs (mode 600) in the root-owned folder.
+    cap_add: [CHOWN, DAC_OVERRIDE]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ucron</title>
+<link rel="icon" href="/web/icon.svg">
+<link rel="stylesheet" href="/web/login.css">
+</head>
+<body>
+<main>
+  <div class="tile"><img src="/web/icon.svg" alt="" width="64" height="64"></div>
+  <h1>Ucron</h1>
+  <form id="form" hidden>
+    <p id="intro"></p>
+    <div data-mode="nas">
+      <label for="username" data-t="login.username"></label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false">
+    </div>
+    <div data-mode="setup otp">
+      <label for="code" data-t="login.code"></label>
+      <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div data-mode="nas app setup">
+      <label for="password" data-t="login.password"></label>
+      <input id="password" name="password" type="password">
+    </div>
+    <div data-mode="setup">
+      <label for="repeat" data-t="login.repeat"></label>
+      <input id="repeat" type="password" autocomplete="new-password">
+    </div>
+    <p id="error" role="alert"></p>
+    <button type="submit"></button>
+    <button class="link" type="button" id="switch" hidden></button>
+  </form>
+</main>
+<script src="/web/texts.js"></script>
+<script src="/web/login.js"></script>
+</body>
+</html>
