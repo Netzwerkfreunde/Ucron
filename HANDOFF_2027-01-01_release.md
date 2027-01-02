@@ -30,8 +30,13 @@ attached to the release, plus a ready-made image
   (amd64, arm64, plus buildx attestations), `releases/latest/download/ucron.tar.gz`
   loads and matches `ucron.tar.gz.sha256`.
 
+- 2027-01-02: NAS switched to the release: `ucron.tar.gz` of v1.2.0 (checksum
+  OK), `docker compose pull && up -d`, image `ghcr.io/netzwerkfreunde/ucron:latest`
+  (revision 1aff4a7), container healthy, web interface answers, no warnings in
+  the log. `.env` and `config/` unchanged; the old files are kept in
+  `/volume1/docker/ucron-backup-20270102-074334`.
+
 ## Open
-- Not tested on a real NAS yet (no approval for the NAS in this task).
 - `.upk`: UGOS Pro has developer docs (`project.yaml`, `ugcli`), but
   installing a self-made package needs developer authorization from UGREEN
   support. Not started.
